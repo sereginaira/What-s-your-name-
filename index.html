@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>English Dialogues Game - Учим диалоги | 2 класс</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none; /* чтобы случайно не выделять текст, но не страшно */
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e5f8e 0%, #0f3f5e 100%);
+            font-family: 'Comic Neue', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI Emoji', 'Fredoka One', cursive, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* основная игровая карточка */
+        .game-container {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffefc0;
+            background-image: radial-gradient(circle at 10% 30%, rgba(255,245,190,0.6) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            border-radius: 80px 80px 60px 60px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3), inset 0 1px 4px rgba(255,255,200,0.8);
+            padding: 20px 25px 35px 25px;
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 0 0 5px 0;
+            color: #ffdd77;
+            text-shadow: 5px 5px 0 #b45f1b;
+            letter-spacing: 2px;
+            background: #2c1a0e;
+            display: inline-block;
+            width: auto;
+            padding: 10px 30px;
+            border-radius: 100px;
+            margin-bottom: 15px;
+            box-shadow: inset 0 -3px 0 #5e3a1e, 0 8px 12px rgba(0,0,0,0.2);
+        }
+
+        .sub {
+            text-align: center;
+            font-size: 1.25rem;
+            background: #f3d382;
+            color: #2d2b1f;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 20px;
+            font-weight: bold;
+            box-shadow: inset 0 1px 3px #fff9cf, 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .score-area {
+            background: #fee3a0;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #3b2a1f;
+            box-shadow: inset 0 1px 3px #fff3c9, 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .score-area span {
+            font-size: 2rem;
+            margin-right: 8px;
+            color: #e67e22;
+        }
+
+        /* карточки персонажей */
+        .characters-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0 30px;
+        }
+
+        .character-card {
+            background: #fef7e0;
+            border-radius: 50px;
+            width: 260px;
+            padding: 20px 15px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+            border: 3px solid #ffcd94;
+        }
+
+        .character-card:hover {
+            transform: translateY(-8px);
+            background: #fff9ed;
+            border-color: #ffb347;
+        }
+
+        .character-card:active {
+            transform: scale(0.97);
+        }
+
+        .avatar {
+            font-size: 5rem;
+            background: #e7cba5;
+            display: inline-block;
+            width: 110px;
+            height: 110px;
+            line-height: 1.2;
+            border-radius: 100px;
+            padding-top: 20px;
+            margin-bottom: 12px;
+            box-shadow: inset 0 -4px 0 #b68b40, 0 5px 0 #8b6942;
+            background: radial-gradient(circle at 30% 30%, #ffe0a3, #f3c26b);
+        }
+
+        .character-name {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: #ffdd99;
+            display: inline-block;
+            padding: 0 20px;
+            border-radius: 40px;
+            margin: 12px 0 5px;
+            color: #552e0e;
+        }
+
+        .listen-badge {
+            background: #4caf50;
+            color: white;
+            border-radius: 60px;
+            padding: 6px 12px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            box-shadow: inset 0 1px 2px #b0ffb0, 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* панель диалогов */
+        .dialogue-panel {
+            background: #f3e5c0;
+            border-radius: 65px;
+            padding: 20px;
+            margin: 15px 0 25px;
+            border: 4px solid #ffe2a4;
+            box-shadow: inset 0 0 0 3px #fcf2da, 0 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .bubble-area {
+            background: white;
+            border-radius: 40px;
+            padding: 18px 20px;
+            font-size: 1.3rem;
+            line-height: 1.5;
+            color: #2c3e2f;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 6px 0 #c7b280;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .dialogue-lines {
+            font-family: monospace;
+            font-size: 1.2rem;
+            background: #faf0cf;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 35px;
+            margin-top: 12px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0 0;
+        }
+
+        .btn {
+            border: none;
+            background: #ffaa33;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 10px 22px;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #302012;
+            transition: all 0.1s linear;
+            box-shadow: 0 5px 0 #b4621a;
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #b4621a;
+        }
+
+        .btn-primary {
+            background: #4797cf;
+            color: white;
+            box-shadow: 0 5px 0 #215b86;
+        }
+
+        .btn-success {
+            background: #6fbf4c;
+            color: white;
+            box-shadow: 0 5px 0 #3f7524;
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: 1.3rem;
+            background: #ffe5a3;
+            border-radius: 48px;
+            margin-top: 20px;
+            padding: 10px;
+            font-weight: bold;
+            transition: 0.2s;
+            color: #925e1a;
+        }
+
+        @keyframes bounce {
+            0% { transform: scale(1);}
+            80% { transform: scale(1.05);}
+            100% { transform: scale(1);}
+        }
+
+        .celebration {
+            animation: bounce 0.4s ease;
+            background: #f3d572;
+            color: #b45309;
+        }
+        
+        .correct-glow {
+            background: #c8e6b5 !important;
+            border: 3px solid #2e7d32 !important;
+            color: #1c441e !important;
+            transform: scale(1.02);
+            transition: 0.1s;
+        }
+        
+        .wrong-glow {
+            background: #ffcdb0 !important;
+            border: 3px solid #c7362b !important;
+            text-decoration: line-through;
+        }
+
+        .quiz-options button {
+            font-size: 1rem;
+            padding: 10px 18px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6d4c2e;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .character-card { width: 220px; }
+            .avatar { font-size: 3.8rem; width: 85px; height: 85px; padding-top: 14px; }
+            .character-name { font-size: 1.6rem; }
+            .bubble-area { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div style="text-align: center;">
+        <h1>🎤 Act out. Sing. 🎵</h1>
+    </div>
+    <div class="header-flex">
+        <div class="sub">👩‍🏫 Слушай и запоминай диалоги!</div>
+        <div class="score-area"><span>⭐</span> Счёт: <span id="scoreValue">0</span> / <span id="totalLessons">3</span></div>
+    </div>
+
+    <!-- 3 персонажа: Tass, Tim, Pin -->
+    <div class="characters-grid" id="characterGrid">
+        <div class="character-card" data-character="tass" data-name="Tass">
+            <div class="avatar">🐻‍❄️</div>
+            <div class="character-name">Tass</div>
+            <div class="listen-badge">🔊 Нажми, чтобы учить</div>
+        </div>
+        <div class="character-card" data-character="tim" data-name="Tim">
+            <div class="avatar">🐱</div>
+            <div class="character-name">Tim</div>
+            <div class="listen-badge">🔊 Нажми, чтобы учить</div>
+        </div>
+        <div class="character-card" data-character="pin" data-name="Pin">
+            <div class="avatar">🐼</div>
+            <div class="character-name">Pin</div>
+            <div class="listen-badge">🔊 Нажми, чтобы учить</div>
+        </div>
+    </div>
+
+    <!-- диалоговая панель -->
+    <div class="dialogue-panel">
+        <div class="bubble-area" id="dialogueBubble">
+            🌟 Нажми на Tass, Tim или Pin!<br>
+            Слушай диалог и запоминай!
+        </div>
+        <div class="actions">
+            <button class="btn" id="repeatBtn">🔁 Повторить диалог</button>
+            <button class="btn btn-primary" id="quizModeBtn">🎓 Викторина (текст)</button>
+            <button class="btn btn-primary" id="listenQuizBtn">🎧 Задание на слух</button>
+            <button class="btn btn-success" id="markLearnedBtn" disabled>✅ Я запомнил(а)!</button>
+        </div>
+    </div>
+    <div id="feedbackMsg" class="feedback">💡 Выбери персонажа, послушай диалог, нажми «Я запомнил!»</div>
+    <footer>🎧 Нажми на персонажа ➜ Повтори диалог ➜ Пройди викторину и задание на слух!</footer>
+</div>
+
+<script>
+    // ---------- БАЗА ДИАЛОГОВ (полное совпадение с картинкой)
+    const dialoguesDB = {
+        tass: {
+            name: "Tass",
+            lines: [
+                "- Hello! What's your name?",
+                "- I'm Tass.",
+                "- How are you?",
+                "- I'm fine. Thanks.",
+                "- Goodbye.",
+                "- Bye-bye."
+            ],
+            speechParts: [
+                "Hello! What's your name?",
+                "I'm Tass.",
+                "How are you?",
+                "I'm fine. Thanks.",
+                "Goodbye.",
+                "Bye-bye."
+            ]
+        },
+        tim: {
+            name: "Tim",
+            lines: [
+                "- Hello! What's your name?",
+                "- I'm Tim.",
+                "- How are you?",
+                "- I'm fine. Thanks.",
+                "- Goodbye.",
+                "- Bye-bye."
+            ],
+            speechParts: [
+                "Hello! What's your name?",
+                "I'm Tim.",
+                "How are you?",
+                "I'm fine. Thanks.",
+                "Goodbye.",
+                "Bye-bye."
+            ]
+        },
+        pin: {
+            name: "Pin",
+            lines: [
+                "- Hello! What's your name?",
+                "- I'm Pin.",
+                "- How are you?",
+                "- I'm fine. Thanks.",
+                "- Goodbye.",
+                "- Bye-bye."
+            ],
+            speechParts: [
+                "Hello! What's your name?",
+                "I'm Pin.",
+                "How are you?",
+                "I'm fine. Thanks.",
+                "Goodbye.",
+                "Bye-bye."
+            ]
+        }
+    };
+
+    // Состояние игры
+    let currentCharacter = null;     // 'tass', 'tim', 'pin'
+    let learnedCharacters = { tass: false, tim: false, pin: false };
+    let score = 0;
+    const totalChars = 3;
+    
+    // DOM элементы
+    const scoreSpan = document.getElementById('scoreValue');
+    const totalLessonsSpan = document.getElementById('totalLessons');
+    const dialogueBubble = document.getElementById('dialogueBubble');
+    const repeatBtn = document.getElementById('repeatBtn');
+    const quizModeBtn = document.getElementById('quizModeBtn');
+    const listenQuizBtn = document.getElementById('listenQuizBtn');
+    const markLearnedBtn = document.getElementById('markLearnedBtn');
+    const feedbackDiv = document.getElementById('feedbackMsg');
+    
+    totalLessonsSpan.innerText = totalChars;
+    
+    // Вспомогательные функции
+    function updateScoreUI() {
+        score = Object.values(learnedCharacters).filter(v => v === true).length;
+        scoreSpan.innerText = score;
+        if (score === totalChars) {
+            feedbackDiv.innerHTML = "🏆 УРА! Ты выучил все диалоги! Молодец! 🌟 Act out and sing!";
+            feedbackDiv.classList.add("celebration");
+            setTimeout(() => feedbackDiv.classList.remove("celebration"), 1000);
+        }
+    }
+    
+    // Отметить текущий диалог выученным
+    function markCurrentAsLearned() {
+        if (!currentCharacter) {
+            feedbackDiv.innerHTML = "🤔 Сначала нажми на любого персонажа (Tass, Tim или Pin) и послушай диалог!";
+            return;
+        }
+        if (learnedCharacters[currentCharacter]) {
+            feedbackDiv.innerHTML = `✨ Ты уже выучил(а) диалог с ${dialoguesDB[currentCharacter].name}! Попробуй другого друга ✨`;
+            return;
+        }
+        learnedCharacters[currentCharacter] = true;
+        updateScoreUI();
+        feedbackDiv.innerHTML = `🎉 ОТЛИЧНО! 🎉 Ты запомнил(а) диалог с ${dialoguesDB[currentCharacter].name}! Продолжай в том же духе! 🎉`;
+        feedbackDiv.classList.add("celebration");
+        setTimeout(() => feedbackDiv.classList.remove("celebration"), 700);
+        markLearnedBtn.disabled = true;
+        markLearnedBtn.style.opacity = "0.7";
+        
+        const card = document.querySelector(`.character-card[data-character="${currentCharacter}"]`);
+        if (card) {
+            card.style.background = "#e2f7d4";
+            card.style.border = "3px solid #6fbf4c";
+            const badge = card.querySelector('.listen-badge');
+            if (badge && !badge.innerText.includes('✅')) {
+                badge.innerHTML = '✅ Выучено! ✅';
+                badge.style.background = "#2e7d32";
+            }
+        }
+        if (score === totalChars) {
+            feedbackDiv.innerHTML = "🏆 СУПЕР! Ты мастер диалогов! Можешь разыграть сценку с друзьями! 🎤🎭";
+        }
+    }
+    
+    // Озвучка полного диалога
+    function speakFullDialogue(characterId) {
+        const data = dialoguesDB[characterId];
+        if (!data) return;
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        const speechParts = data.speechParts;
+        let index = 0;
+        function speakNext() {
+            if (index >= speechParts.length) {
+                feedbackDiv.innerHTML = `🎧 Диалог с ${data.name} прослушан! Теперь попробуй ответить на вопросы викторины. 🎧`;
+                return;
+            }
+            const utterance = new SpeechSynthesisUtterance(speechParts[index]);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            utterance.pitch = 1.1;
+            utterance.onend = () => {
+                index++;
+                setTimeout(speakNext, 280);
+            };
+            utterance.onerror = () => {
+                index++;
+                setTimeout(speakNext, 200);
+            };
+            window.speechSynthesis.speak(utterance);
+        }
+        speakNext();
+        let linesHtml = data.lines.map(line => `<div>${line}</div>`).join('');
+        dialogueBubble.innerHTML = `<div style="font-size:1.2rem;">🎙️ Сейчас говорит: <strong>${data.name}</strong> 🎙️</div>
+                                    <div class="dialogue-lines" style="margin-top:8px;">${linesHtml}</div>
+                                    <div style="font-size:0.9rem; margin-top:6px;">🔊 слушай внимательно...</div>`;
+    }
+    
+    function repeatCurrentDialogue() {
+        if (!currentCharacter) {
+            feedbackDiv.innerHTML = "👆 Нажми на карточку персонажа, чтобы выбрать его! 👆";
+            return;
+        }
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        speakFullDialogue(currentCharacter);
+        feedbackDiv.innerHTML = `🔁 Повторяем диалог с ${dialoguesDB[currentCharacter].name}. Слушай! 🔁`;
+    }
+    
+    // --- ЗАДАНИЕ НА ВЫБОР ПРАВИЛЬНОГО ОТВЕТА (текст) НА РУССКОМ С ВИЗУАЛЬНЫМ ОТВЕТОМ ---
+    let activeQuiz = false;      // чтобы блокировать повторные клики во время викторины
+    function startTextQuiz() {
+        if (!currentCharacter) {
+            feedbackDiv.innerHTML = "🌟 Сначала выбери персонажа (Tass, Tim или Pin)!";
+            return;
+        }
+        if (activeQuiz) {
+            endQuizAndRestore();
+        }
+        activeQuiz = true;
+        const charData = dialoguesDB[currentCharacter];
+        // Вопросы на русском языке
+        const qaPairs = [
+            { question: `Как ${charData.name} отвечает на фразу «Hello! What's your name?»`, correct: `I'm ${charData.name}.`, options: [`I'm ${charData.name}.`, `I'm fine. Thanks.`, `My name is ...`, `Bye-bye!`] },
+            { question: `Что говорит ${charData.name} на вопрос «How are you?»`, correct: `I'm fine. Thanks.`, options: [`I'm good.`, `I'm fine. Thanks.`, `I'm okay.`, `Very well.`] },
+            { question: `Какую фразу ${charData.name} произносит в конце разговора ПЕРВЫМ?`, correct: `Goodbye.`, options: [`See you!`, `Bye-bye.`, `Goodbye.`, `Take care.`] },
+            { question: `Какой ответ звучит после «Goodbye» в диалоге с ${charData.name}?`, correct: `Bye-bye.`, options: [`Bye-bye.`, `Goodbye.`, `See you later.`, `Farewell.`] },
+            { question: `Выбери правильную реплику: ${charData.name} благодарит и говорит, что у него всё хорошо.`, correct: `I'm fine. Thanks.`, options: [`Thank you.`, `I'm fine. Thanks.`, `Thanks a lot.`, `I'm okay.`] }
+        ];
+        const randomQuiz = qaPairs[Math.floor(Math.random() * qaPairs.length)];
+        const shuffledOptions = [...randomQuiz.options];
+        for (let i = shuffledOptions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+        }
+        
+        let optionsHtml = '';
+        shuffledOptions.forEach(opt => {
+            optionsHtml += `<button class="btn quiz-opt-btn" style="margin:8px; background:#ffbc6e;" data-opt="${opt.replace(/"/g, '&quot;')}">${opt}</button>`;
+        });
+        dialogueBubble.innerHTML = `<div style="background:#ffe0a3; border-radius:35px; padding:15px;">
+                                        <div style="font-size:1.5rem;">📖 ВИКТОРИНА (текст) 📖</div>
+                                        <div style="font-size:1.2rem; margin:12px 0;">❓ ${randomQuiz.question}</div>
+                                        <div class="quiz-options" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:15px;">${optionsHtml}</div>
+                                        <button id="cancelQuizBtn" class="btn" style="margin-top:20px; background:#a5662a;">✖ Выйти из викторины</button>
+                                    </div>`;
+        // Добавляем обработчики
+        const optButtons = document.querySelectorAll('.quiz-opt-btn');
+        const correctAnswer = randomQuiz.correct;
+        optButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const selected = btn.getAttribute('data-opt');
+                // Сначала визуально отмечаем правильные/неправильные
+                optButtons.forEach(button => {
+                    if (button.getAttribute('data-opt') === correctAnswer) {
+                        button.classList.add('correct-glow');
+                    }
+                    if (button.getAttribute('data-opt') === selected && selected !== correctAnswer) {
+                        button.classList.add('wrong-glow');
+                    }
+                });
+                if (selected === correctAnswer) {
+                    feedbackDiv.innerHTML = "✅ ПРАВИЛЬНО! ✅ Ты отлично запомнил диалог! Можешь нажать «Я запомнил!», если ещё не нажал(а).";
+                    feedbackDiv.classList.add("celebration");
+                    setTimeout(() => feedbackDiv.classList.remove("celebration"), 600);
+                } else {
+                    feedbackDiv.innerHTML = `❌ Неправильно. Правильный ответ: «${correctAnswer}». Послушай диалог ещё раз (кнопка «Повторить диалог»). ❌`;
+                }
+                // Через 2 секунды завершаем викторину автоматически, но даем кнопку выхода
+                setTimeout(() => {
+                    if (activeQuiz) endQuizAndRestore();
+                }, 2800);
+            });
+        });
+        const cancelBtn = document.getElementById('cancelQuizBtn');
+        if (cancelBtn) cancelBtn.addEventListener('click', () => endQuizAndRestore());
+        disableButtonsForQuiz(true);
+    }
+    
+    // --- ЗАДАНИЕ НА СЛУХ: прослушать фразу и выбрать перевод/ответ ---
+    function startListeningQuiz() {
+        if (!currentCharacter) {
+            feedbackDiv.innerHTML = "🎧 Сначала выбери персонажа (Tass, Tim или Pin)!";
+            return;
+        }
+        if (activeQuiz) {
+            endQuizAndRestore();
+        }
+        activeQuiz = true;
+        const charData = dialoguesDB[currentCharacter];
+        // Банк фраз на слух: проигрываем фразу (англ) и предлагаем выбрать её значение на русском или продолжение
+        const listeningTasks = [
+            { audioPhrase: `Hello! What's your name?`, correctRu: "Привет! Как тебя зовут?", options: ["Привет! Как дела?", "Привет! Как тебя зовут?", "До свидания!", "Я в порядке, спасибо."] },
+            { audioPhrase: `I'm ${charData.name}.`, correctRu: `Меня зовут ${charData.name}.`, options: [`Меня зовут ${charData.name}.`, `Я ${charData.name}.`, `Привет, я ${charData.name}`, `Моё имя...`] },
+            { audioPhrase: `How are you?`, correctRu: "Как дела?", options: ["Как дела?", "Как ты?", "Что нового?", "Как настроение?"] },
+            { audioPhrase: `I'm fine. Thanks.`, correctRu: "У меня всё хорошо. Спасибо.", options: ["Я в порядке. Спасибо.", "У меня всё хорошо. Спасибо.", "Нормально, спасибо.", "Отлично, спасибо."] },
+            { audioPhrase: `Goodbye.`, correctRu: "До свидания.", options: ["Пока!", "До свидания.", "Увидимся.", "Прощай."] },
+            { audioPhrase: `Bye-bye.`, correctRu: "Пока-пока!", options: ["Пока-пока!", "До свидания!", "Пока!", "Удачи!"] }
+        ];
+        // Выбираем случайное задание, но подходящее для персонажа (имя подставляется)
+        let task;
+        if (Math.random() > 0.5 && charData.name) {
+            const nameTask = { audioPhrase: `I'm ${charData.name}.`, correctRu: `Меня зовут ${charData.name}.`, options: [`Меня зовут ${charData.name}.`, `Я ${charData.name}.`, `Привет, я ${charData.name}`, `Моё имя...`] };
+            task = nameTask;
+        } else {
+            const filtered = listeningTasks.filter(t => !t.audioPhrase.includes("I'm ") || t.audioPhrase === `I'm ${charData.name}.`);
+            if (filtered.length) task = filtered[Math.floor(Math.random() * filtered.length)];
+            else task = listeningTasks[0];
+            if (task.audioPhrase === `I'm ${charData.name}.`) task.correctRu = `Меня зовут ${charData.name}.`;
+        }
+        
+        // Озвучиваем фразу на английском (один раз)
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        const utteranceTask = new SpeechSynthesisUtterance(task.audioPhrase);
+        utteranceTask.lang = 'en-US';
+        utteranceTask.rate = 0.85;
+        window.speechSynthesis.speak(utteranceTask);
+        
+        // Перемешиваем варианты
+        const shuffledOptions = [...task.options];
+        for (let i = shuffledOptions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+        }
+        let optsHtml = '';
+        shuffledOptions.forEach(opt => {
+            optsHtml += `<button class="btn listen-opt-btn" style="margin:8px; background:#7fb3d5;" data-listen-opt="${opt.replace(/"/g, '&quot;')}">${opt}</button>`;
+        });
+        dialogueBubble.innerHTML = `<div style="background:#cae3f0; border-radius:35px; padding:15px;">
+                                        <div style="font-size:1.5rem;">🎧 ЗАДАНИЕ НА СЛУХ 🎧</div>
+                                        <div style="font-size:1.1rem; margin:12px 0;">🔊 Прослушай английскую фразу (прозвучит сейчас или нажми кнопку "🔁 Повторить фразу")</div>
+                                        <div style="background:#fff2cf; border-radius: 30px; padding:8px; margin:8px 0;">🎤 Фраза: <strong>“${task.audioPhrase}”</strong> (уже звучит)</div>
+                                        <div style="font-size:1.2rem;">❓ Что означает эта фраза?</div>
+                                        <div class="quiz-options" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:15px;">${optsHtml}</div>
+                                        <div style="margin-top:15px;"><button id="repeatListenPhraseBtn" class="btn" style="background:#6f9e3f;">🔁 Повторить фразу</button></div>
+                                        <button id="cancelListenQuizBtn" class="btn" style="margin-top:20px; background:#a5662a;">✖ Выйти</button>
+                                    </div>`;
+        // Обработка вариантов
+        const listenBtns = document.querySelectorAll('.listen-opt-btn');
+        const correctRuAnswer = task.correctRu;
+        listenBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const selected = btn.getAttribute('data-listen-opt');
+                listenBtns.forEach(b => {
+                    if (b.getAttribute('data-listen-opt') === correctRuAnswer) {
+                        b.classList.add('correct-glow');
+                    }
+                    if (b.getAttribute('data-listen-opt') === selected && selected !== correctRuAnswer) {
+                        b.classList.add('wrong-glow');
+                    }
+                });
+                if (selected === correctRuAnswer) {
+                    feedbackDiv.innerHTML = "✅ Отлично! Ты правильно понял(а) фразу на слух! ✅";
+                    feedbackDiv.classList.add("celebration");
+                    setTimeout(() => feedbackDiv.classList.remove("celebration"), 600);
+                } else {
+                    feedbackDiv.innerHTML = `❌ Неверно. Правильный перевод: «${correctRuAnswer}». Попробуй ещё раз в другом задании. ❌`;
+                }
+                setTimeout(() => {
+                    if (activeQuiz) endQuizAndRestore();
+                }, 2500);
+            });
+        });
+        const repeatPhraseBtn = document.getElementById('repeatListenPhraseBtn');
+        if (repeatPhraseBtn) {
+            repeatPhraseBtn.addEventListener('click', () => {
+                const repeatUtter = new SpeechSynthesisUtterance(task.audioPhrase);
+                repeatUtter.lang = 'en-US';
+                window.speechSynthesis.speak(repeatUtter);
+                feedbackDiv.innerHTML = "🔊 Повторяю фразу, слушай внимательно!";
+            });
+        }
+        const cancelBtn = document.getElementById('cancelListenQuizBtn');
+        if (cancelBtn) cancelBtn.addEventListener('click', () => endQuizAndRestore());
+        disableButtonsForQuiz(true);
+    }
+    
+    function endQuizAndRestore() {
+        activeQuiz = false;
+        if (currentCharacter) {
+            const charData = dialoguesDB[currentCharacter];
+            let linesHtml = charData.lines.map(line => `<div>${line}</div>`).join('');
+            dialogueBubble.innerHTML = `<div>📖 <strong>${charData.name}'s диалог</strong> 📖</div>
+                                        <div class="dialogue-lines">${linesHtml}</div>
+                                        <div style="font-size:0.9rem; margin-top:8px;">⭐ Нажми 'Повторить диалог' или выбери викторину.</div>`;
+        } else {
+            dialogueBubble.innerHTML = `✨ Нажми на Tass, Tim или Pin, чтобы начать учить диалог! ✨`;
+        }
+        disableButtonsForQuiz(false);
+        feedbackDiv.innerHTML = "📚 Возврат к диалогу. Продолжай учить!";
+    }
+    
+    function disableButtonsForQuiz(disabled) {
+        repeatBtn.disabled = disabled;
+        quizModeBtn.disabled = disabled;
+        listenQuizBtn.disabled = disabled;
+        markLearnedBtn.disabled = disabled ? true : (currentCharacter === null || learnedCharacters[currentCharacter]);
+        if (!disabled && currentCharacter && !learnedCharacters[currentCharacter]) markLearnedBtn.disabled = false;
+        if (disabled) markLearnedBtn.disabled = true;
+    }
+    
+    function selectCharacter(characterId) {
+        if (activeQuiz) endQuizAndRestore();
+        currentCharacter = characterId;
+        const charData = dialoguesDB[characterId];
+        let linesHtml = charData.lines.map(line => `<div>${line}</div>`).join('');
+        dialogueBubble.innerHTML = `<div>🎤 <strong>${charData.name}</strong>'s диалог 🎤</div>
+                                    <div class="dialogue-lines">${linesHtml}</div>
+                                    <div style="font-size:0.85rem; margin-top:8px;">🔊 Нажми 'Повторить диалог', чтобы послушать!</div>`;
+        const isLearned = learnedCharacters[characterId];
+        markLearnedBtn.disabled = isLearned;
+        if (isLearned) markLearnedBtn.style.opacity = "0.7";
+        else markLearnedBtn.style.opacity = "1";
+        
+        document.querySelectorAll('.character-card').forEach(card => {
+            card.style.background = "#fef7e0";
+            card.style.border = "3px solid #ffcd94";
+        });
+        const activeCard = document.querySelector(`.character-card[data-character="${characterId}"]`);
+        if (activeCard) {
+            activeCard.style.background = "#fff2cf";
+            activeCard.style.border = "4px solid #ffa559";
+        }
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        feedbackDiv.innerHTML = `🎧 Выбран ${charData.name}. Нажми «Повторить диалог» и слушай!`;
+    }
+    
+    // Обработчики карточек
+    document.querySelectorAll('.character-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const char = card.getAttribute('data-character');
+            if (char === 'tass' || char === 'tim' || char === 'pin') selectCharacter(char);
+        });
+    });
+    
+    repeatBtn.addEventListener('click', () => {
+        if (activeQuiz) endQuizAndRestore();
+        repeatCurrentDialogue();
+    });
+    quizModeBtn.addEventListener('click', startTextQuiz);
+    listenQuizBtn.addEventListener('click', startListeningQuiz);
+    markLearnedBtn.addEventListener('click', markCurrentAsLearned);
+    
+    updateScoreUI();
+</script>
+</body>
+</html>
